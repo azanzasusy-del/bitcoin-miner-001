@@ -1,148 +1,660 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BITCOIN MINER 001</title>
+<title>AcurioQuant | Billetera IA v3.0</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#050807;color:#00ff83;
- font-family:Consolas,monospace;min-height:100vh;
- display:flex;justify-content:center;align-items:center;
- padding:20px;
-}
-.container{
- width:100%;max-width:520px;border:1px solid #087c48;
- background:#09110e;padding:28px;border-radius:14px;
- box-shadow:0 0 35px #00ff831c;
-}
-.top{text-align:center;border-bottom:1px solid #164a32;padding-bottom:18px}
-.logo{font-size:36px;color:#f5bd45;font-weight:bold}
-h1{font-size:23px;letter-spacing:3px;margin:8px 0}
-.small{color:#6a987e;font-size:11px;letter-spacing:2px}
-.panel{background:#050a08;border:1px solid #174b32;padding:18px;margin-top:20px;border-radius:8px}
-.label{font-size:11px;color:#6a987e}
-.balance{font-size:42px;color:#00ff83;font-weight:bold;margin:10px 0}
-.usd{color:#7b9b89;font-size:13px}
-button{
- width:100%;padding:16px;background:#00e676;color:#001b0e;
- border:0;border-radius:5px;font-weight:bold;font-size:15px;
- font-family:inherit;cursor:pointer;margin-top:20px;
-}
-button:hover{background:#7dffb5;box-shadow:0 0 20px #00ff8370}
-button:disabled{opacity:.5;cursor:wait}
-.chart{height:115px;width:100%;margin-top:15px}
-.chart polyline{fill:none;stroke:#00ff83;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.status{font-size:12px;color:#7b9b89;margin-top:14px}
-.red{color:#ff3b4e}
-.hidden{display:none}
-.result{text-align:center;padding:12px 0}
-.error{font-size:34px;color:#ff354d;font-weight:bold;margin:15px 0}
-.loss{font-size:48px;color:#ff354d;font-weight:bold}
-.footer{text-align:center;color:#496c58;font-size:10px;margin-top:25px}
-.cursor{animation:blink 1s infinite}
-@keyframes blink{50%{opacity:0}}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.shake{animation:shake .3s 3}
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: radial-gradient(circle at top, #131b26 0%, #090d12 100%);
+    color: #ffffff;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+  }
+
+  .phone-card {
+    width: 100%;
+    max-width: 420px;
+    background: #10161f;
+    border: 1px solid #222e3c;
+    border-radius: 32px;
+    padding: 24px 20px 28px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 30px rgba(247, 147, 26, 0.08);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Guirnalda navideña superior */
+  .garland {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: repeating-linear-gradient(
+      90deg,
+      #1b5e20 0px,
+      #1b5e20 20px,
+      #d32f2f 20px,
+      #d32f2f 30px,
+      #fbc02d 30px,
+      #fbc02d 40px
+    );
+    opacity: 0.85;
+  }
+
+  /* Encabezado */
+  .header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 6px;
+    margin-bottom: 18px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+  }
+
+  .logo-btc {
+    width: 34px;
+    height: 34px;
+    background: linear-gradient(135deg, #ffb703, #f7931a);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 20px;
+    color: #fff;
+    box-shadow: 0 0 15px rgba(247, 147, 26, 0.5);
+    position: relative;
+  }
+
+  .santa-hat {
+    position: absolute;
+    top: -11px;
+    left: -5px;
+    font-size: 16px;
+    transform: rotate(-18deg);
+  }
+
+  .brand-title {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  .brand-title span {
+    color: #f7931a;
+  }
+
+  .version-pill {
+    margin-top: 4px;
+    background: #1b2430;
+    color: #8b9bb4;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    border: 1px solid #283546;
+  }
+
+  /* Tarjeta de Usuario */
+  .user-box {
+    background: #161f2b;
+    border: 1px solid #253344;
+    border-radius: 16px;
+    padding: 12px 14px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .user-badge {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .user-badge span {
+    color: #f7931a;
+  }
+
+  .budget-sub {
+    font-size: 11.5px;
+    color: #8b9bb4;
+    margin-top: 4px;
+  }
+
+  /* Sección Saldo Principal */
+  .balance-hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+
+  .coin-3d {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ffd166, #f7931a 60%, #c86d05 100%);
+    border: 3px solid #ffe082;
+    box-shadow: 0 8px 25px rgba(247, 147, 26, 0.35), inset 0 0 10px rgba(255, 255, 255, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    font-weight: 800;
+    color: #fff3d1;
+    text-shadow: 0 2px 4px rgba(138, 70, 0, 0.6);
+    flex-shrink: 0;
+  }
+
+  .balance-info {
+    text-align: left;
+  }
+
+  .amount-usd {
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -1px;
+  }
+
+  .amount-usd small {
+    font-size: 17px;
+    font-weight: 700;
+    color: #cbd5e1;
+  }
+
+  .amount-btc {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 4px;
+  }
+
+  .status-pill {
+    display: inline-block;
+    margin-top: 7px;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    color: #34d399;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 20px;
+  }
+
+  /* Tarjeta del Gráfico */
+  .chart-card {
+    background: #141c27;
+    border: 1px solid #222f40;
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+
+  .chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+
+  .asset-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mini-btc {
+    width: 24px;
+    height: 24px;
+    background: #f7931a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .asset-title {
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .asset-sub {
+    font-size: 11px;
+    color: #64748b;
+  }
+
+  .ai-forecast {
+    text-align: right;
+    font-size: 11px;
+    color: #fbbf24;
+    line-height: 1.3;
+  }
+
+  .ai-forecast strong {
+    display: block;
+    font-size: 12px;
+    color: #34d399;
+  }
+
+  .chart-wrapper {
+    position: relative;
+    height: 120px;
+    margin: 8px 0 12px;
+  }
+
+  svg.chart {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  /* Métricas de Ciencia de Datos */
+  .ds-metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .metric-chip {
+    background: #1b2533;
+    border: 1px solid #263447;
+    border-radius: 10px;
+    padding: 6px 11px;
+    font-size: 11.5px;
+    color: #cbd5e1;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #f7931a;
+  }
+
+  /* Botón Dorado Principal */
+  .btn-gold {
+    width: 100%;
+    background: linear-gradient(180deg, #ffca3a 0%, #f7931a 100%);
+    color: #1a1100;
+    border: none;
+    border-radius: 16px;
+    padding: 15px 16px;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 13.5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 8px 25px rgba(247, 147, 26, 0.4);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  .btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(247, 147, 26, 0.55);
+  }
+
+  .btn-gold:active {
+    transform: scale(0.98);
+  }
+
+  .btn-btc-icon {
+    font-size: 22px;
+    font-weight: 900;
+  }
+
+  .btn-text {
+    text-align: left;
+    line-height: 1.25;
+  }
+
+  .disclaimer {
+    text-align: center;
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 12px;
+    line-height: 1.4;
+  }
+
+  /* Pantallas secundarias */
+  .hidden {
+    display: none !important;
+  }
+
+  .loading-box {
+    text-align: center;
+    padding: 40px 10px;
+  }
+
+  .spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid rgba(247, 147, 26, 0.2);
+    border-top-color: #f7931a;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 20px;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #1e293b;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 16px 0;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #f7931a, #34d399);
+    transition: width 0.35s ease;
+  }
+
+  /* Pantalla de Colapso */
+  .crash-header {
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .crash-badge {
+    display: inline-block;
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #f87171;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
+
+  .crash-amount {
+    font-size: 44px;
+    font-weight: 800;
+    color: #ef4444;
+    letter-spacing: -1px;
+  }
+
+  .crash-sats {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #94a3b8;
+  }
+
+  .joke-card {
+    background: #161f2b;
+    border: 1px solid #2a394a;
+    border-radius: 18px;
+    padding: 16px;
+    text-align: center;
+    margin: 16px 0;
+  }
+
+  .joke-card h3 {
+    color: #fbbf24;
+    font-size: 17px;
+    margin-bottom: 8px;
+  }
+
+  .joke-card p {
+    font-size: 13px;
+    color: #cbd5e1;
+    line-height: 1.55;
+  }
+
+  .btn-reset {
+    width: 100%;
+    background: #1e293b;
+    color: #94a3b8;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 12px;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .btn-reset:hover {
+    background: #273549;
+    color: #fff;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+
+  .shake {
+    animation: shake 0.45s ease-in-out;
+  }
 </style>
 </head>
 <body>
-<div class="container">
- <div class="top">
-  <div class="logo">₿</div>
-  <h1>BITCOIN MINER 001</h1>
-  <div class="small">CHRISTMAS EDITION · 2026</div>
- </div>
 
- <section id="welcome">
-  <div class="panel">
-   <div class="label">INVESTOR IDENTIFIED</div>
-   <h2 id="investor">FUTURO MILLONARIO</h2>
-   <div class="label">ACCOUNT STATUS: <span style="color:#00ff83">ACTIVE</span></div>
-  </div>
-  <div class="panel">
-   <div class="label">YOUR INITIAL INVESTMENT</div>
-   <div class="balance">$5.00</div>
-   <div class="usd">BTC BALANCE · SIMULATED ACCOUNT</div>
-   <svg class="chart" viewBox="0 0 400 115" preserveAspectRatio="none">
-    <polyline points="0,95 45,85 85,92 130,55 175,68 220,40 260,52 310,20 355,30 400,5"/>
-   </svg>
-   <div class="status">● MARKET IS RISING... <span class="cursor">_</span></div>
-  </div>
-  <button id="invest" onclick="startInvestment()">EJECUTAR INVERSIÓN</button>
-  <div class="footer">SECURE SYSTEM · SIMULATED TRANSACTION</div>
- </section>
+<div class="phone-card" id="card">
+  <div class="garland"></div>
 
- <section id="loading" class="hidden">
-  <div class="panel result">
-   <div class="label">PROCESSING TRANSACTION</div>
-   <h2 id="process">CONNECTING TO BITCOIN NETWORK...</h2>
-   <div class="balance" id="count">100%</div>
-   <div class="status">PLEASE WAIT · DO NOT CLOSE THE SYSTEM</div>
+  <!-- ENCABEZADO -->
+  <div class="header">
+    <div class="brand">
+      <div class="logo-btc">
+        <span class="santa-hat">🎅</span>₿
+      </div>
+      <div class="brand-title">Acurio<span>Quant</span></div>
+    </div>
+    <div class="version-pill">Billetera IA v3.0 • Edición Navideña</div>
   </div>
- </section>
 
- <section id="failure" class="hidden">
-  <div class="result">
-   <div class="error">SYSTEM FAILURE</div>
-   <div class="label">YOUR PORTFOLIO BALANCE</div>
-   <div class="loss">-$5.00</div>
-   <div class="panel">
-    <h2 class="red">INVERSIÓN PERDIDA</h2>
-    <div class="status">ERROR 404: FUTURO MILLONARIO NO ENCONTRADO</div>
-    <svg class="chart" viewBox="0 0 400 115" preserveAspectRatio="none">
-     <polyline style="stroke:#ff354d" points="0,10 50,20 95,15 140,42 185,35 230,70 270,55 315,100 355,88 400,110"/>
-    </svg>
-   </div>
-   <h2 style="color:#f5bd45;margin-top:25px">🎄 ¡FELIZ NAVIDAD! 🎄</h2>
-   <p style="color:#d5e4da;line-height:1.7;font-size:14px">
-    Tranquilo... los $5 nunca fueron reales. 😂
-    <br><br>
-    Lo que sí es real es tu título de FUTURO INGENIERO.
-   </p>
-   <div class="small">DE LOS DATOS A LOS MILLONES</div>
-   <button onclick="location.reload()">REINICIAR SISTEMA</button>
+  <!-- VISTA 1: PANTALLA PRINCIPAL -->
+  <div id="view-main">
+    <div class="user-box">
+      <div class="user-badge">🎁 <strong id="userName">Diego Acurio</strong> • <span>Científico de Datos VIP</span></div>
+      <div class="budget-sub">Amigo Secreto - Límite de Regalo: $5.00 USD</div>
+    </div>
+
+    <div class="balance-hero">
+      <div class="coin-3d">₿</div>
+      <div class="balance-info">
+        <div class="amount-usd">$5.00 <small>USD</small></div>
+        <div class="amount-btc">0.0000512 BTC (~5,120 Sats)</div>
+        <div class="status-pill">+0.00% • Esperando Inferencia IA 🤖</div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-header">
+        <div class="asset-name">
+          <div class="mini-btc">₿</div>
+          <div>
+            <div class="asset-title">Bitcoin BTC/USD</div>
+            <div class="asset-sub">Cotización en tiempo real</div>
+          </div>
+        </div>
+        <div class="ai-forecast">
+          Predicción IA:
+          <strong>+100% de Ganancia</strong>
+          (Prob. 99.9%)
+        </div>
+      </div>
+
+      <div class="chart-wrapper">
+        <svg class="chart" viewBox="0 0 320 110" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f7931a" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#f7931a" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <line x1="0" y1="20" x2="320" y2="20" stroke="#223042" stroke-width="1"/>
+          <line x1="0" y1="55" x2="320" y2="55" stroke="#223042" stroke-width="1"/>
+          <line x1="0" y1="90" x2="320" y2="90" stroke="#223042" stroke-width="1"/>
+
+          <polygon points="0,55 110,55 135,49 160,58 185,48 210,55 210,110 0,110" fill="url(#goldGrad)"/>
+          <polyline fill="none" stroke="#f7931a" stroke-width="3" stroke-linecap="round"
+            points="0,55 110,55 135,49 160,58 185,48 210,55"/>
+
+          <path d="M 210 55 Q 265 48 310 15" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="5,5"/>
+          <circle cx="210" cy="55" r="4.5" fill="#f7931a"/>
+          <circle cx="310" cy="15" r="4.5" fill="#fbbf24"/>
+        </svg>
+      </div>
+
+      <div class="ds-metrics">
+        <div class="metric-chip"><span class="dot"></span> Modelo Activo: LSTM-Transformer Navideño</div>
+        <div class="metric-chip"><span class="dot"></span> Sobreajuste (Overfitting): 0.00% | R²: 1.00</div>
+      </div>
+    </div>
+
+    <button class="btn-gold" onclick="triggerCrash()">
+      <span class="btn-btc-icon">₿</span>
+      <div class="btn-text">
+        RETIRAR $5.00 EN BITCOIN<br>
+        / MULTIPLICAR CON IA
+      </div>
+    </button>
+
+    <div class="disclaimer">
+      *Al presionar se ejecuta la optimización cuántica y transferencia inmediata.*
+    </div>
   </div>
- </section>
+
+  <!-- VISTA 2: PROCESANDO INFERENCIA -->
+  <div id="view-loading" class="loading-box hidden">
+    <div class="spinner"></div>
+    <h3 id="loading-title" style="font-size:16px; color:#fbbf24;">Ejecutando Tensor Quántico...</h3>
+    <p id="loading-sub" style="font-size:12px; color:#94a3b8; margin-top:6px;">Optimizando pesos de la red neuronal</p>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <div style="font-family:'JetBrains Mono', monospace; font-size:12px; color:#64748b;" id="loading-pct">0%</div>
+  </div>
+
+  <!-- VISTA 3: COLAPSO TOTAL ($0.00) -->
+  <div id="view-crash" class="hidden">
+    <div class="crash-header">
+      <div class="crash-badge">⚠️ SOBREAJUSTE CRÍTICO • CAÍDA TOTAL</div>
+      <div class="crash-amount">$0.00 <span style="font-size:18px">USD</span></div>
+      <div class="crash-sats">0.0000000 BTC (0 Satoshis disponibles)</div>
+    </div>
+
+    <div class="chart-card" style="border-color: rgba(239, 68, 68, 0.4);">
+      <div class="chart-header">
+        <div class="asset-name">
+          <div class="mini-btc" style="background:#ef4444;">₿</div>
+          <div>
+            <div class="asset-title">Portafolio Liquidado</div>
+            <div class="asset-sub" style="color:#f87171;">-100.00% en 0.4 segundos</div>
+          </div>
+        </div>
+        <div class="ai-forecast" style="color:#f87171;">
+          Función de Pérdida:
+          <strong style="color:#ef4444;">∞ (Infinita)</strong>
+        </div>
+      </div>
+
+      <div class="chart-wrapper" style="height:95px;">
+        <svg class="chart" viewBox="0 0 320 95" preserveAspectRatio="none">
+          <polyline fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"
+            points="0,20 110,20 140,25 165,18 190,55 220,88 315,90"/>
+          <circle cx="315" cy="90" r="5" fill="#ef4444"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="joke-card">
+      <h3>🎄 ¡Feliz Amigo Secreto, Diego! 🎄</h3>
+      <p>
+        Tu modelo sufrió una <strong>fuga de datos navideña</strong> y el descenso del gradiente mandó tus $5.00 directo a cero. 😂<br><br>
+        <em>(Tranquilo, tu regalo real de $5 sí existe... ¡pero no viene en Bitcoin!)</em>
+      </p>
+    </div>
+
+    <button class="btn-reset" onclick="location.reload()">↺ Reiniciar Broma</button>
+  </div>
 </div>
 
 <script>
-const nombre = "FUTURO MILLONARIO";
-// Después cambia este texto por el nombre de tu compañero.
-document.getElementById("investor").textContent = nombre;
+  function triggerCrash() {
+    document.getElementById('view-main').classList.add('hidden');
+    document.getElementById('view-loading').classList.remove('hidden');
 
-function startInvestment(){
- document.getElementById("welcome").classList.add("hidden");
- document.getElementById("loading").classList.remove("hidden");
- let count=100;
- const messages=[
-  "CONNECTING TO BITCOIN NETWORK...",
-  "ANALYZING MARKET DATA...",
-  "BUYING BITCOIN...",
-  "WARNING: MARKET CRASH DETECTED..."
- ];
- let step=0;
- const process=document.getElementById("process");
- const number=document.getElementById("count");
- const timer=setInterval(()=>{
-  count-=10;
-  number.textContent=count+"%";
-  if(count===70)process.textContent=messages[1];
-  if(count===40)process.textContent=messages[2];
-  if(count===20){
-   process.textContent=messages[3];
-   process.classList.add("red");
+    const steps = [
+      { pct: 25, title: "Cargando pesos del modelo LSTM...", sub: "Conectando con la red de Bitcoin..." },
+      { pct: 55, title: "Calculando descenso del gradiente...", sub: "Multiplicando $5.00 USD x100..." },
+      { pct: 85, title: "ALERTA: Fuga de datos detectada...", sub: "El gradiente se fue directo al suelo..." },
+      { pct: 100, title: "¡COLAPSO DEL MODELO!", sub: "Enviando fondos a entrenar GPUs en el Polo Norte..." }
+    ];
+
+    let i = 0;
+    const fill = document.getElementById('progress-fill');
+    const pctText = document.getElementById('loading-pct');
+    const title = document.getElementById('loading-title');
+    const sub = document.getElementById('loading-sub');
+
+    const interval = setInterval(() => {
+      if (i < steps.length) {
+        fill.style.width = steps[i].pct + '%';
+        pctText.textContent = steps[i].pct + '%';
+        title.textContent = steps[i].title;
+        sub.textContent = steps[i].sub;
+        if (i >= 2) {
+          title.style.color = '#ef4444';
+          fill.style.background = '#ef4444';
+        }
+        i++;
+      } else {
+        clearInterval(interval);
+        document.getElementById('view-loading').classList.add('hidden');
+        document.getElementById('view-crash').classList.remove('hidden');
+        document.getElementById('card').classList.add('shake');
+      }
+    }, 550);
   }
-  if(count<=0){
-   clearInterval(timer);
-   document.getElementById("loading").classList.add("hidden");
-   document.getElementById("failure").classList.remove("hidden");
-   document.querySelector(".container").classList.add("shake");
-  }
- },450);
-}
 </script>
+
 </body>
 </html>
