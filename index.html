@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BITCOIN MINER 001</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050807;color:#00ff83;
+ font-family:Consolas,monospace;min-height:100vh;
+ display:flex;justify-content:center;align-items:center;
+ padding:20px;
+}
+.container{
+ width:100%;max-width:520px;border:1px solid #087c48;
+ background:#09110e;padding:28px;border-radius:14px;
+ box-shadow:0 0 35px #00ff831c;
+}
+.top{text-align:center;border-bottom:1px solid #164a32;padding-bottom:18px}
+.logo{font-size:36px;color:#f5bd45;font-weight:bold}
+h1{font-size:23px;letter-spacing:3px;margin:8px 0}
+.small{color:#6a987e;font-size:11px;letter-spacing:2px}
+.panel{background:#050a08;border:1px solid #174b32;padding:18px;margin-top:20px;border-radius:8px}
+.label{font-size:11px;color:#6a987e}
+.balance{font-size:42px;color:#00ff83;font-weight:bold;margin:10px 0}
+.usd{color:#7b9b89;font-size:13px}
+button{
+ width:100%;padding:16px;background:#00e676;color:#001b0e;
+ border:0;border-radius:5px;font-weight:bold;font-size:15px;
+ font-family:inherit;cursor:pointer;margin-top:20px;
+}
+button:hover{background:#7dffb5;box-shadow:0 0 20px #00ff8370}
+button:disabled{opacity:.5;cursor:wait}
+.chart{height:115px;width:100%;margin-top:15px}
+.chart polyline{fill:none;stroke:#00ff83;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.status{font-size:12px;color:#7b9b89;margin-top:14px}
+.red{color:#ff3b4e}
+.hidden{display:none}
+.result{text-align:center;padding:12px 0}
+.error{font-size:34px;color:#ff354d;font-weight:bold;margin:15px 0}
+.loss{font-size:48px;color:#ff354d;font-weight:bold}
+.footer{text-align:center;color:#496c58;font-size:10px;margin-top:25px}
+.cursor{animation:blink 1s infinite}
+@keyframes blink{50%{opacity:0}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.shake{animation:shake .3s 3}
+</style>
+</head>
+<body>
+<div class="container">
+ <div class="top">
+  <div class="logo">₿</div>
+  <h1>BITCOIN MINER 001</h1>
+  <div class="small">CHRISTMAS EDITION · 2026</div>
+ </div>
+
+ <section id="welcome">
+  <div class="panel">
+   <div class="label">INVESTOR IDENTIFIED</div>
+   <h2 id="investor">FUTURO MILLONARIO</h2>
+   <div class="label">ACCOUNT STATUS: <span style="color:#00ff83">ACTIVE</span></div>
+  </div>
+  <div class="panel">
+   <div class="label">YOUR INITIAL INVESTMENT</div>
+   <div class="balance">$5.00</div>
+   <div class="usd">BTC BALANCE · SIMULATED ACCOUNT</div>
+   <svg class="chart" viewBox="0 0 400 115" preserveAspectRatio="none">
+    <polyline points="0,95 45,85 85,92 130,55 175,68 220,40 260,52 310,20 355,30 400,5"/>
+   </svg>
+   <div class="status">● MARKET IS RISING... <span class="cursor">_</span></div>
+  </div>
+  <button id="invest" onclick="startInvestment()">EJECUTAR INVERSIÓN</button>
+  <div class="footer">SECURE SYSTEM · SIMULATED TRANSACTION</div>
+ </section>
+
+ <section id="loading" class="hidden">
+  <div class="panel result">
+   <div class="label">PROCESSING TRANSACTION</div>
+   <h2 id="process">CONNECTING TO BITCOIN NETWORK...</h2>
+   <div class="balance" id="count">100%</div>
+   <div class="status">PLEASE WAIT · DO NOT CLOSE THE SYSTEM</div>
+  </div>
+ </section>
+
+ <section id="failure" class="hidden">
+  <div class="result">
+   <div class="error">SYSTEM FAILURE</div>
+   <div class="label">YOUR PORTFOLIO BALANCE</div>
+   <div class="loss">-$5.00</div>
+   <div class="panel">
+    <h2 class="red">INVERSIÓN PERDIDA</h2>
+    <div class="status">ERROR 404: FUTURO MILLONARIO NO ENCONTRADO</div>
+    <svg class="chart" viewBox="0 0 400 115" preserveAspectRatio="none">
+     <polyline style="stroke:#ff354d" points="0,10 50,20 95,15 140,42 185,35 230,70 270,55 315,100 355,88 400,110"/>
+    </svg>
+   </div>
+   <h2 style="color:#f5bd45;margin-top:25px">🎄 ¡FELIZ NAVIDAD! 🎄</h2>
+   <p style="color:#d5e4da;line-height:1.7;font-size:14px">
+    Tranquilo... los $5 nunca fueron reales. 😂
+    <br><br>
+    Lo que sí es real es tu título de FUTURO INGENIERO.
+   </p>
+   <div class="small">DE LOS DATOS A LOS MILLONES</div>
+   <button onclick="location.reload()">REINICIAR SISTEMA</button>
+  </div>
+ </section>
+</div>
+
+<script>
+const nombre = "FUTURO MILLONARIO";
+// Después cambia este texto por el nombre de tu compañero.
+document.getElementById("investor").textContent = nombre;
+
+function startInvestment(){
+ document.getElementById("welcome").classList.add("hidden");
+ document.getElementById("loading").classList.remove("hidden");
+ let count=100;
+ const messages=[
+  "CONNECTING TO BITCOIN NETWORK...",
+  "ANALYZING MARKET DATA...",
+  "BUYING BITCOIN...",
+  "WARNING: MARKET CRASH DETECTED..."
+ ];
+ let step=0;
+ const process=document.getElementById("process");
+ const number=document.getElementById("count");
+ const timer=setInterval(()=>{
+  count-=10;
+  number.textContent=count+"%";
+  if(count===70)process.textContent=messages[1];
+  if(count===40)process.textContent=messages[2];
+  if(count===20){
+   process.textContent=messages[3];
+   process.classList.add("red");
+  }
+  if(count<=0){
+   clearInterval(timer);
+   document.getElementById("loading").classList.add("hidden");
+   document.getElementById("failure").classList.remove("hidden");
+   document.querySelector(".container").classList.add("shake");
+  }
+ },450);
+}
+</script>
+</body>
+</html>
